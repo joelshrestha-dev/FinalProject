@@ -26,8 +26,6 @@ class LinkListViewModel(app: Application) : AndroidViewModel(app) {
     val selectedLink: State<Link?>
     private val _waiting: MutableState<Boolean>
     val waiting: State<Boolean>
-    private val _showDialogue: MutableState<Boolean>
-    val showDialogue: State<Boolean>
 
     private val _repository = LinkDatabaseRepository(app)
     private val _linkFetcher: ILinkFetcher = LinkFetcher()
@@ -57,8 +55,6 @@ class LinkListViewModel(app: Application) : AndroidViewModel(app) {
         selectedLink = _selected
         _waiting = mutableStateOf(false)
         waiting = _waiting
-        _showDialogue = mutableStateOf(false)
-        showDialogue = _showDialogue
     }
 
     suspend fun loadIcon(url: String) = _repository.findIcon(url)
@@ -79,10 +75,6 @@ class LinkListViewModel(app: Application) : AndroidViewModel(app) {
             _links.value = _repository.getLinks()
             _waiting.value = false
         }
-    }
-
-    fun setShowDialogue(show: Boolean) {
-        _showDialogue.value = show
     }
 
     fun selectLink (link: Link) {

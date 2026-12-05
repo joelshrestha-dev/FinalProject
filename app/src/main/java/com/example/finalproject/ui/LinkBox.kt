@@ -43,7 +43,6 @@ import kotlinx.coroutines.launch
 @Composable
 fun LinkBox (
     link: Link,
-    onDelete:(Link) -> Unit,
     onSelectLink:(Link) -> Unit,
     loadIcon: suspend (String) -> Bitmap?
 
@@ -71,7 +70,7 @@ fun LinkBox (
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp)
-                .clickable { onDelete(link) }, // TODO - make it a longclick for the delete menu, otherwise just select
+                .clickable { onSelectLink(link) },
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
