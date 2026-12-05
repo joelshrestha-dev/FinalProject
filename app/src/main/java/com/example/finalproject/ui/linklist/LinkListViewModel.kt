@@ -29,7 +29,7 @@ class LinkListViewModel(app: Application) : AndroidViewModel(app) {
     private val _showDialogue: MutableState<Boolean>
     val showDialogue: State<Boolean>
 
-    private val _repository: ILinkRepository = LinkDatabaseRepository(app)
+    private val _repository = LinkDatabaseRepository(app)
     private val _linkFetcher: ILinkFetcher = LinkFetcher()
 
     init {
@@ -60,6 +60,8 @@ class LinkListViewModel(app: Application) : AndroidViewModel(app) {
         _showDialogue = mutableStateOf(false)
         showDialogue = _showDialogue
     }
+
+    suspend fun loadIcon(url: String) = _repository.findIcon(url)
 
     fun addLink (link: Link) {
         viewModelScope.launch {

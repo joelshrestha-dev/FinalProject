@@ -1,9 +1,12 @@
 package com.example.finalproject.ui.newlink
 
 import android.content.ClipData
+import androidx.compose.material3.Checkbox
 import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,6 +18,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -50,6 +54,7 @@ fun NewLinkView (
     val keyboardController = LocalSoftwareKeyboardController.current
     val clipboard = LocalClipboard.current // clipboardManager.setText(AnnotatedString(textToCopy))
     val scope = rememberCoroutineScope()
+    val alt_link = remember { mutableStateOf(false) }
 
     LaunchedEffect(true) {
         urlTf.requestFocus()
@@ -89,36 +94,59 @@ fun NewLinkView (
         )
 
         // TODO: ADD POTENTIAL FOR ALTERING ACCEPTABLE LINKS
-
-        Button(
-            onClick = {
-                try {
-                    val link: Link = vm.validate()
-
-                    val uri = URI(link.url)
-
-                    link.url = URI(uri.scheme, uri.host, uri.path, null, null).toString()
-
-                    scope.launch {
-                        clipboard.setClipEntry(
-                            ClipData.newPlainText(
-                                "label",
-                                link.url
-                            ).toClipEntry()
-                        )
-                    }
-                    onAddLink(link)
-                } catch(e: Exception) {
-                    Toast.makeText( // TODO: make this toast better, snackbar would be better
-                        context,
-                        "INVALID URL",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
+        Row (
+            modifier = Modifier.padding(32.dp).fillMaxWidth(),
+            horizontalArrangement = Arrangement.Start,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Clean")
+            Button(
+                modifier = Modifier.padding(start = 32.dp),
+                onClick = {
+                    try {
+                        val link: Link = vm.validate()
+
+                        val uri = URI(link.url)
+                        var uri_host = uri.host
+
+                        if(vm.alt_flip.value) {
+                            when (uri_host) {
+                                "x.com" -> uri_host = "chudx.com"
+                                "reddit.com" -> uri_host = "rxddit.com"
+                                "instagram.com" -> uri_host = "vxinstagram.com"
+                                "tiktok.com" -> uri_host = "tiktokez.com"
+                                "threads." -> uri_host = "vxthread.com"
+                            }
+                        }
+                        link.url = URI(uri.scheme, uri_host, uri.path, null, null).toString()
+
+                        scope.launch {
+                            clipboard.setClipEntry(
+                                ClipData.newPlainText(
+                                    "label",
+                                    link.url
+                                ).toClipEntry()
+                            )
+                        }
+                        onAddLink(link)
+                    } catch(e: Exception) {
+                        Toast.makeText( // TODO: make this toast better, snackbar would be better
+                            context,
+                            "INVALID URL",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            ) {
+                Text("Clean")
+            }
+
+            Checkbox(
+                checked = vm.alt_flip.value,
+                onCheckedChange = vm::setAlt,
+            )
+            Text("Alternative Links")
         }
+
     }
 
 }

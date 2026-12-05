@@ -1,5 +1,7 @@
 package com.example.finalproject.ui.linklist
 
+import android.graphics.Bitmap
+
 import android.content.res.Configuration
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.basicMarquee
@@ -38,6 +40,7 @@ fun LinkListView(
     selectedLink: Link? = null,
     onDelete: (Link) -> Unit,
     onSelectLink: (Link) -> Unit,
+    loadIcon: suspend (String) -> Bitmap?,
     waiting: Boolean = false,
     showDialogue: Boolean = false,
     onSetShowDialogue: (Boolean) -> Unit = {}
@@ -62,13 +65,15 @@ fun LinkListView(
                 selectedLink = selectedLink,
                 onDelete = handleRowDelete,
                 onSelectLink = onSelectLink,
+                loadIcon = loadIcon,
             )
         } else {
             Portrait(
                 modifier = Modifier.alpha(if (waiting) 0.2f else 1.0f),
                 links = links,
                 onDelete = handleRowDelete,
-                onSelectLink = onSelectLink
+                onSelectLink = onSelectLink,
+                loadIcon = loadIcon
             )
         }
 
@@ -126,13 +131,14 @@ fun LinkListUI (
     modifier: Modifier = Modifier,
     links: List<Link>,
     onDelete: (Link) -> Unit,
-    onSelectLink: (Link) -> Unit
+    onSelectLink: (Link) -> Unit,
+    loadIcon: suspend (String) -> Bitmap?,
 ) {
     LazyColumn(
         modifier = modifier
     ) {
         items(links) { link ->
-            LinkBox(link,onDelete,onSelectLink)
+            LinkBox(link, onDelete, onSelectLink, loadIcon)
         }
     }
 }
@@ -144,13 +150,15 @@ fun Portrait (
     modifier: Modifier = Modifier,
     links: List<Link>,
     onDelete: (Link) -> Unit,
-    onSelectLink: (Link) -> Unit
+    onSelectLink: (Link) -> Unit,
+    loadIcon: suspend (String) -> Bitmap?,
 ) {
     Column () {
         LinkListUI(
             links = links,
             onDelete = onDelete,
             onSelectLink = onSelectLink,
+            loadIcon = loadIcon,
             modifier = modifier
         )
     }
@@ -162,7 +170,8 @@ fun Landscape ( // TODO: MOVE DELETE BUTTON TO THE SIDE CARD IN LANDSCAPE? OR A 
     links: List<Link>,
     selectedLink: Link?,
     onDelete: (Link) -> Unit,
-    onSelectLink: (Link) -> Unit
+    onSelectLink: (Link) -> Unit,
+    loadIcon: suspend (String) -> Bitmap?,
 ) {
     Row () {
         Card (
@@ -186,6 +195,7 @@ fun Landscape ( // TODO: MOVE DELETE BUTTON TO THE SIDE CARD IN LANDSCAPE? OR A 
             links = links,
             onDelete = onDelete,
             onSelectLink = onSelectLink,
+            loadIcon = loadIcon,
             modifier = modifier
         )
 

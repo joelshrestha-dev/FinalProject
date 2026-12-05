@@ -41,7 +41,8 @@ fun NavGraph(
                 showDialogue = showDialogue,
                 onSetShowDialogue = viewModel::setShowDialogue,
                 onDelete = viewModel::deleteLink,
-                onSelectLink = viewModel::selectLink
+                onSelectLink = viewModel::selectLink,
+                loadIcon = viewModel::loadIcon
             )
         }
 

@@ -11,6 +11,8 @@ import android.widget.Toast
 class NewLinkViewModel : ViewModel() {
     private val _url = mutableStateOf("")
     val url = _url
+    private val _alt_flip = mutableStateOf(false)
+    val alt_flip = _alt_flip
 
     fun setUrl(url: String) {
         _url.value = url
@@ -20,9 +22,6 @@ class NewLinkViewModel : ViewModel() {
         if(url.value.isBlank()) {
             throw Exception("URL cannot be empty")
         }
-
-        // TODO: validate that it is actually a url, check against precontained list of usable websites stored in a seperate file, async -> return value
-
         return try {
             URI(url.value).toURL()
             Link(url = url.value)
@@ -34,5 +33,9 @@ class NewLinkViewModel : ViewModel() {
             ).show()
             null
         }!!
+    }
+
+    fun setAlt (alt_flip: Boolean) {
+        _alt_flip.value = alt_flip
     }
 }
