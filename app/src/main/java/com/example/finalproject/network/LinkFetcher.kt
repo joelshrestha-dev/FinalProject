@@ -12,8 +12,6 @@ import java.io.InputStream
 
 interface ILinkFetcher {
     suspend fun fetchLinks(): List<Link>
-
-    suspend fun fetchIcon(url: String):Bitmap?
 }
 
 data class LinksResponse(val links: List<ApiLink?>?)
@@ -33,7 +31,7 @@ interface LinkApi {
 
 
 class LinkFetcher: ILinkFetcher {
-    private val URL = "https://43ez8vr7otos.fake-api.dev/" // TODO - use the fake api dev to make a custom api instead of a local one
+    private val URL = "https://43ez8vr7otos.fake-api.dev/"
 
     private val _linkApi: LinkApi
 
@@ -59,9 +57,5 @@ class LinkFetcher: ILinkFetcher {
                 Link(url = "Error:  " + e.toString())
             )
         }
-    }
-
-    override suspend fun fetchIcon(url: String): Bitmap? {
-        TODO("Not yet implemented")
     }
 }

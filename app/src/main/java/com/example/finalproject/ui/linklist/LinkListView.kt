@@ -207,7 +207,7 @@ private fun LinkDetailsCard(
                             Text("@$account")
                         }
                     }
-                    Text(link.url, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(link.url, maxLines = 5, overflow = TextOverflow.Ellipsis)
                 }
             }
 

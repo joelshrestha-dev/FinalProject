@@ -15,12 +15,17 @@ import java.io.IOException
 
 private val supportedSites = mapOf(
     "reddit.com" to "reddit.com",
+    "rxddit.com" to "reddit.com",
     "redd.it" to "reddit.com",
-    "x.com" to "x.com",
+    "chudx.com" to "x.com",
     "twitter.com" to "x.com",
+    "x.com" to "x.com",
     "instagram.com" to "instagram.com",
+    "vxinstagram.com" to "instagram.com",
     "tiktok.com" to "tiktok.com",
+    "tiktokez.com" to "tiktok.com",
     "threads.com" to "threads.com",
+    "vxthread.com" to "threads.com",
     "threads.net" to "threads.com",
     "youtube.com" to "youtube.com",
     "youtu.be" to "youtube.com"
@@ -62,7 +67,7 @@ class SiteIconRepository(
                     dao.save(SiteIcon(site, bytes))
                     bitmap
                 }
-            } catch (_: IOException) {
+            } catch (x: IOException) {
                 null
             }
         }

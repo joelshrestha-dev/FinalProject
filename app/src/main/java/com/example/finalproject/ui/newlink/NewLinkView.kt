@@ -93,7 +93,6 @@ fun NewLinkView (
             )
         )
 
-        // TODO: ADD POTENTIAL FOR ALTERING ACCEPTABLE LINKS
         Row (
             modifier = Modifier.padding(32.dp).fillMaxWidth(),
             horizontalArrangement = Arrangement.Start,
@@ -109,7 +108,7 @@ fun NewLinkView (
                         var uri_host = uri.host
 
                         if(vm.alt_flip.value) {
-                            when (uri_host) {
+                            when (uri_host?.lowercase()?.removePrefix("www.")) {
                                 "x.com" -> uri_host = "chudx.com"
                                 "reddit.com" -> uri_host = "rxddit.com"
                                 "instagram.com" -> uri_host = "vxinstagram.com"

@@ -30,7 +30,7 @@ class LinkRepository : ILinkRepository {
         _links = _links.filter { s -> s.id != link.id }
     }
 
-    override suspend fun addLink(link: Link) { // TODO. adds to database, will need to be suspend
+    override suspend fun addLink(link: Link) {
         delay(2000)
         _links = listOf(link) + _links
     }
