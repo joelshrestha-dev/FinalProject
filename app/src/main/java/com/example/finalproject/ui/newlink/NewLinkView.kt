@@ -52,7 +52,7 @@ fun NewLinkView (
     val context = LocalContext.current
     val urlTf: FocusRequester = remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
-    val clipboard = LocalClipboard.current // clipboardManager.setText(AnnotatedString(textToCopy))
+    val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val alt_link = remember { mutableStateOf(false) }
 

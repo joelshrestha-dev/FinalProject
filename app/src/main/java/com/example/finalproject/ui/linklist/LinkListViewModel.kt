@@ -15,8 +15,11 @@ import com.example.finalproject.data.impl.LinkRepository
 import com.example.finalproject.data.model.Link
 import com.example.finalproject.network.ILinkFetcher
 import com.example.finalproject.network.LinkFetcher
+import com.example.finalproject.notifications.LinkNotifications
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlin.collections.listOf
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 class LinkListViewModel(app: Application) : AndroidViewModel(app) {
     private val _links: MutableState<List<Link>> = mutableStateOf(listOf())
@@ -35,6 +38,8 @@ class LinkListViewModel(app: Application) : AndroidViewModel(app) {
             var linksFromApi = listOf<Link>()
             try {
                 linksFromApi = _linkFetcher.fetchLinks()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("LinkListViewModel", "Error fetching links from API", e)
             }
@@ -44,13 +49,15 @@ class LinkListViewModel(app: Application) : AndroidViewModel(app) {
                 linksFromApi.forEach { link ->
                     _repository.addLink(link)
                 }
+                if (linksFromApi.any { it.url.toHttpUrlOrNull() != null }) {
+                    LinkNotifications.examplesLoaded(app)
+                }
             }
 
             _repository.getLinksAsFlow().collect { links ->
                 _links.value = links
             }
         }
-//        _links.value = _repository.getLinks()
         _selected = mutableStateOf(null)
         selectedLink = _selected
         _waiting = mutableStateOf(false)
@@ -62,9 +69,12 @@ class LinkListViewModel(app: Application) : AndroidViewModel(app) {
     fun addLink (link: Link) {
         viewModelScope.launch {
             _waiting.value = true
-            _repository.addLink(link)
-//            _links.value = _repository.getLinks()
-            _waiting.value = false
+            try {
+                _repository.addLink(link)
+                LinkNotifications.linkCleaned(getApplication())
+            } finally {
+                _waiting.value = false
+            }
         }
     }
 
